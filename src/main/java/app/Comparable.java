@@ -1,5 +1,7 @@
 package app;
 
+import app.TimeTest.TimeTest;
+
 import java.util.HashSet;
 import java.util.TreeSet;
 
@@ -21,64 +23,47 @@ public class Comparable {
     }
 
     public static void compareAdd(TreeSet<Entity> treeSet, HashSet<Entity> hashSet) {
-        long treeSetStartTime = System.nanoTime();
-        for (int i = 1; i <= repetitions; i++) {
-            treeSet.add(new Entity(500000 + i));
-        }
-        long treeSetEndTime = System.nanoTime();
-        long hashSetStartTime = System.nanoTime();
-        for (int i = 1; i <= repetitions; i++) {
-            hashSet.add(new Entity(500000 + i));
-        }
-        long hashSetEndTime = System.nanoTime();
+        new TimeTest() {
+            protected void operation(int i) {
+                treeSet.add(new Entity(500000 + i));
+            }
+        }.run("Tree time:", repetitions);
 
-        long treeSetTime = (treeSetEndTime - treeSetStartTime);
-        long hashSetTime = (hashSetEndTime - hashSetStartTime);
-
-        System.out.println("Tree time: " + treeSetTime);
-        System.out.println("Hash time: " + hashSetTime);
+        new TimeTest() {
+            protected void operation(int i) {
+                hashSet.add(new Entity(500000 + i));
+            }
+        }.run("Hash time:", repetitions);
     }
 
 
     public static void compareFind(TreeSet<Entity> treeSet, HashSet<Entity> hashSet) {
-        long treeSetStartTime = System.nanoTime();
-        for (int i = 1; i <= repetitions; i++) {
-            treeSet.contains(new Entity(i));
-        }
-        long treeSetEndTime = System.nanoTime();
-        long hashSetStartTime = System.nanoTime();
-        for (int i = 1; i <= repetitions; i++) {
-            hashSet.contains(new Entity(i));
-        }
-        long hashSetEndTime = System.nanoTime();
+        new TimeTest() {
+            protected void operation(int i) {
+                treeSet.contains(new Entity(i));
+            }
+        }.run("Tree time:", repetitions);
 
-        long treeSetTime = (treeSetEndTime - treeSetStartTime);
-        long hashSetTime = (hashSetEndTime - hashSetStartTime);
-
-        System.out.println("Tree time: " + treeSetTime);
-        System.out.println("Hash time: " + hashSetTime);
+        new TimeTest() {
+            protected void operation(int i) {
+                hashSet.contains(new Entity(i));
+            }
+        }.run("Hash time:", repetitions);
     }
 
 
     public static void compareRemove(TreeSet<Entity> treeSet, HashSet<Entity> hashSet) {
-        long treeSetStartTime = System.nanoTime();
-        for (int i = 1; i <= repetitions; i++) {
-            treeSet.remove(new Entity(i));
-        }
-        long treeSetEndTime = System.nanoTime();
-        long hashSetStartTime = System.nanoTime();
-        for (int i = 1; i <= repetitions; i++) {
-            hashSet.remove(new Entity(i));
-        }
-        long hashSetEndTime = System.nanoTime();
+        new TimeTest() {
+            protected void operation(int i) {
+                treeSet.remove(new Entity(i));
+            }
+        }.run("Tree time:", repetitions);
 
-        long treeSetTime = (treeSetEndTime - treeSetStartTime);
-        long hashSetTime = (hashSetEndTime - hashSetStartTime);
-
-        System.out.println("Tree time: " + treeSetTime);
-        System.out.println("Hash time: " + hashSetTime);
+        new TimeTest() {
+            protected void operation(int i) {
+                hashSet.remove(new Entity(i));
+            }
+        }.run("Hash time:", repetitions);
     }
 
 }
-
-

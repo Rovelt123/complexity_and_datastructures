@@ -1,10 +1,14 @@
 package app;
 
+import app.TimeTest.TimeTest;
+
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.LinkedList;
 
 public class ListVSHash {
+
+    private static final int repetitions = 10000;
+
     public static void main(String[] args) {
         ArrayList<Integer> list = new ArrayList<>();
         HashSet<Integer> hashSet = new HashSet<>();
@@ -14,73 +18,22 @@ public class ListVSHash {
             list.add(i);
             hashSet.add(i);
         }
-        //compareGetFirst(list, hashSet);
-        //compareGetLast(list, hashSet);
-        compareGetNullValue(list, hashSet);
+        //compare(list, hashSet, 1);      // første værdi
+        //compare(list, hashSet, 500000); // sidste værdi
+        compare(list, hashSet, 999999);   // findes ikke
     }
 
+    public static void compare(ArrayList<Integer> list, HashSet<Integer> hashSet, int value) {
+        new TimeTest() {
+            protected void operation(int i) {
+                list.contains(value);
+            }
+        }.run("List time:", repetitions);
 
-
-    public static void compareGetFirst(ArrayList<Integer> list, HashSet<Integer> hashSet) {
-        int repetitions = 10000;
-        long listStartTime = System.nanoTime();
-        for (int i = 0; i < repetitions; i++) {
-            list.contains(1);
-        }
-        long listEndTime = System.nanoTime();
-        long hashedStartTime = System.nanoTime();
-        for (int i = 0; i < repetitions; i++) {
-            hashSet.contains(1);
-        }
-        long hashedEndTime = System.nanoTime();
-
-        System.out.println("List time:");
-        System.out.println(listEndTime - listStartTime);
-        System.out.println("Hashed list time:");
-        System.out.println(hashedEndTime - hashedStartTime);
-    }
-
-
-
-    public static void compareGetLast(ArrayList<Integer> list, HashSet<Integer> hashSet) {
-        int repetitions = 10000;
-        long listStartTime = System.nanoTime();
-        for (int i = 0; i < repetitions; i++) {
-            list.contains(500000);
-        }
-        long listEndTime = System.nanoTime();
-        long hashedStartTime = System.nanoTime();
-        for (int i = 0; i < repetitions; i++) {
-            hashSet.contains(500000);
-        }
-        long hashedEndTime = System.nanoTime();
-
-        System.out.println("List time:");
-        System.out.println(listEndTime - listStartTime);
-        System.out.println("Hashed list time:");
-        System.out.println(hashedEndTime - hashedStartTime);
-    }
-
-
-
-    public static void compareGetNullValue(ArrayList<Integer> list, HashSet<Integer> hashSet) {
-        int repetitions = 10000;
-        long listStartTime = System.nanoTime();
-        for (int i = 0; i < repetitions; i++) {
-            list.contains(999999);
-        }
-        long listEndTime = System.nanoTime();
-        long hashedStartTime = System.nanoTime();
-        for (int i = 0; i < repetitions; i++) {
-            hashSet.contains(999999);
-        }
-        long hashedEndTime = System.nanoTime();
-
-        System.out.println("List time:");
-        System.out.println(listEndTime - listStartTime);
-        System.out.println("Hashed list time:");
-        System.out.println(hashedEndTime - hashedStartTime);
+        new TimeTest() {
+            protected void operation(int i) {
+                hashSet.contains(value);
+            }
+        }.run("Hashed list time:", repetitions);
     }
 }
-
-

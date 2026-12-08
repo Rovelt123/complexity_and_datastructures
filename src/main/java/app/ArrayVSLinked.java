@@ -1,5 +1,7 @@
 package app;
 
+import app.TimeTest.TimeTest;
+
 import java.util.ArrayList;
 import java.util.LinkedList;
 
@@ -23,72 +25,58 @@ public class ArrayVSLinked {
 
 
     public static void compareGet(ArrayList<Integer> list, LinkedList<Integer> linkedList) {
+        new TimeTest() {
+            protected void operation(int i) {
+                list.get(250000);
+            }
+        }.run("List time:", repetitions);
 
-        long listStartTime = System.nanoTime();
-        for (int i = 0; i < repetitions; i++) {
-            list.get(250000);
-        }
-        long listEndTime = System.nanoTime();
-        long linkedStartTime = System.nanoTime();
-        for (int i = 0; i < repetitions; i++) {
-            linkedList.get(250000);
-        }
-        long linkedEndTime = System.nanoTime();
-
-        System.out.println("List time:");
-        System.out.println(listEndTime - listStartTime);
-        System.out.println("Linked list time:");
-        System.out.println(linkedEndTime - linkedStartTime);
+        new TimeTest() {
+            protected void operation(int i) {
+                linkedList.get(250000);
+            }
+        }.run("Linked list time:", repetitions);
     }
 
     public static void compareAdd(ArrayList<Integer> list, LinkedList<Integer> linkedList) {
-        long listStartTime = System.nanoTime();
-        list.add(250000, 99);
-        long listEndTime = System.nanoTime();
-        long linkedStartTime = System.nanoTime();
-        linkedList.add(250000, 99);
-        long linkedEndTime = System.nanoTime();
+        new TimeTest() {
+            protected void operation(int i) {
+                list.add(250000, 99);
+            }
+        }.run("List time:", 1);
 
-
-        System.out.println("List time:");
-        System.out.println(listEndTime - listStartTime);
-        System.out.println("Linked list time:");
-        System.out.println(linkedEndTime - linkedStartTime);
+        new TimeTest() {
+            protected void operation(int i) {
+                linkedList.add(250000, 99);
+            }
+        }.run("Linked list time:", 1);
     }
 
     public static void compareRemove(ArrayList<Integer> list, LinkedList<Integer> linkedList) {
-        long listStartTime = System.nanoTime();
-        list.remove(250000);
-        long listEndTime = System.nanoTime();
-        long linkedStartTime = System.nanoTime();
-        linkedList.remove(250000);
-        long linkedEndTime = System.nanoTime();
+        new TimeTest() {
+            protected void operation(int i) {
+                list.remove(250000);
+            }
+        }.run("List time:", 1);
 
-
-        System.out.println("List time:");
-        System.out.println(listEndTime - listStartTime);
-        System.out.println("Linked list time:");
-        System.out.println(linkedEndTime - linkedStartTime);
+        new TimeTest() {
+            protected void operation(int i) {
+                linkedList.remove(250000);
+            }
+        }.run("Linked list time:", 1);
     }
 
     public static void compareAddInFront(ArrayList<Integer> list, LinkedList<Integer> linkedList) {
-        long listStartTime = System.nanoTime();
-        for (int i = 0; i < 10000; i++) {
-            list.add(0, i);
-        }
-        long listEndTime = System.nanoTime();
-        long linkedStartTime = System.nanoTime();
-        for (int i = 0; i < 10000; i++) {
-            linkedList.add(0, i);
-        }
-        long linkedEndTime = System.nanoTime();
+        new TimeTest() {
+            protected void operation(int i) {
+                list.add(0, i);
+            }
+        }.run("List time:", repetitions);
 
-        System.out.println("List time:");
-        System.out.println(listEndTime - listStartTime);
-        System.out.println("Linked list time:");
-        System.out.println(linkedEndTime - linkedStartTime);
-
+        new TimeTest() {
+            protected void operation(int i) {
+                linkedList.add(0, i);
+            }
+        }.run("Linked list time:", repetitions);
     }
 }
-
-
